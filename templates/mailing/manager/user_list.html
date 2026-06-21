@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h1 class="mb-4">Пользователи сервиса</h1>
+<table class="table table-striped">
+    <thead>
+    <tr><th>Логин</th><th>Email</th><th>Активен</th><th>Рассылок</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{% if u.is_active %}<span class="badge bg-success">Да</span>{% else %}<span class="badge bg-danger">Заблокирован</span>{% endif %}</td>
+        <td>{{ u.mailing_count }}</td>
+        <td>
+            {% if u != user %}
+            <a href="{% url 'mailing:toggle_user_active' u.pk %}" class="btn btn-sm btn-warning">
+                {% if u.is_active %}Заблокировать{% else %}Разблокировать{% endif %}
+            </a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

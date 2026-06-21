@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+<h1 class="mb-4">Статистика</h1>
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5>Успешных попыток</h5>
+            <p class="display-6 text-success">{{ success_count }}</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5>Неуспешных попыток</h5>
+            <p class="display-6 text-danger">{{ failure_count }}</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5>Всего попыток</h5>
+            <p class="display-6">{{ total_attempts }}</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5>Отправлено писем</h5>
+            <p class="display-6 text-primary">{{ sent_messages }}</p>
+        </div></div>
+    </div>
+</div>
+<p class="mt-3 text-muted">Всего рассылок: {{ total_mailings }}</p>
+{% endblock %}
