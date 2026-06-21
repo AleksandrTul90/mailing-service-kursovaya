@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная — Сервис рассылок{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Сервис управления рассылками</h1>
+
+{% load cache %}
+{% cache 300 home_stats_block %}
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Всего рассылок</h5>
+                <p class="display-6 text-primary">{{ total_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Активных рассылок</h5>
+                <p class="display-6 text-success">{{ active_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Уникальных получателей</h5>
+                <p class="display-6 text-info">{{ unique_recipients }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endcache %}
+
+<div class="d-flex gap-2 flex-wrap">
+    <a href="{% url 'mailing:mailing_list' %}" class="btn btn-primary">Рассылки</a>
+    <a href="{% url 'mailing:recipient_list' %}" class="btn btn-outline-primary">Клиенты</a>
+    <a href="{% url 'mailing:message_list' %}" class="btn btn-outline-primary">Сообщения</a>
+    {% if user.is_authenticated %}
+    <a href="{% url 'mailing:statistics' %}" class="btn btn-outline-secondary">Статистика</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Рассылка #{{ mailing.pk }}{% endblock %}
+{% block content %}
+<h1>Рассылка #{{ mailing.pk }}</h1>
+<p><strong>Сообщение:</strong> {{ mailing.message.subject }}</p>
+<p><strong>Статус:</strong> {{ mailing.status }}{% if not mailing.is_active %} (отключена){% endif %}</p>
+<p><strong>Период:</strong> {{ mailing.start_time|date:"d.m.Y H:i" }} — {{ mailing.end_time|date:"d.m.Y H:i" }}</p>
+<p><strong>Владелец:</strong> {{ mailing.owner.username }}</p>
+
+<h3>Получатели</h3>
+<ul>
+{% for r in mailing.recipients.all %}
+    <li>{{ r.full_name }} ({{ r.email }})</li>
+{% empty %}
+    <li class="text-muted">Нет получателей</li>
+{% endfor %}
+</ul>
+
+<h3>Попытки отправки</h3>
+<table class="table table-sm">
+    <thead><tr><th>Получатель</th><th>Статус</th><th>Время</th><th>Ответ сервера</th></tr></thead>
+    <tbody>
+    {% for a in mailing.attempts.all %}
+    <tr>
+        <td>{{ a.recipient.email }}</td>
+        <td>{{ a.status }}</td>
+        <td>{{ a.attempt_time|date:"d.m.Y H:i:s" }}</td>
+        <td>{{ a.server_response|truncatewords:15 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4" class="text-muted">Попыток пока нет</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<div class="d-flex gap-2 flex-wrap mt-3">
+    {% if mailing.owner == user and mailing.is_active %}
+    <a href="{% url 'mailing:mailing_send' mailing.pk %}" class="btn btn-success">Отправить рассылку</a>
+    {% endif %}
+    {% if mailing.owner == user %}
+    <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-secondary">Изменить</a>
+    <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger">Удалить</a>
+    {% endif %}
+    {% if is_manager %}
+    <a href="{% url 'mailing:toggle_mailing_active' mailing.pk %}" class="btn btn-warning">
+        {% if mailing.is_active %}Отключить{% else %}Включить{% endif %}
+    </a>
+    {% endif %}
+    <a href="{% url 'mailing:mailing_list' %}" class="btn btn-outline-primary">Назад</a>
+</div>
+{% endblock %}
